@@ -80,18 +80,9 @@
             }
         }
 
-        /* Mobile Touch-Friendly Ergonomic Mode (Nyaman Sentuhan HP) */
-        html.hp-touch-mode button,
-        html.hp-touch-mode select,
-        html.hp-touch-mode input[type="text"],
-        html.hp-touch-mode input[type="number"],
-        html.hp-touch-mode input[type="date"],
-        html.hp-touch-mode a[href] {
-            min-height: 44px;
-        }
-        html.hp-touch-mode .tab-btn {
-            padding-top: 0.7rem;
-            padding-bottom: 0.7rem;
+        /* Fast responsive tap handling on mobile devices */
+        button, a, select, input, textarea, [onclick] {
+            touch-action: manipulation;
         }
 
         /* Typing Indicator Animation */
@@ -127,20 +118,16 @@
 
             <!-- Right Action Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-                <button onclick="switchTab('rescue')" title="Poin Food Rescue" class="bg-emerald-50 hover:bg-emerald-100 text-agrisense-700 transition px-2.5 sm:px-3 py-1.5 rounded-full border border-emerald-200 flex items-center gap-1.5 text-xs font-bold">
+                <button type="button" onclick="switchTab('rescue')" title="Poin Food Rescue" class="bg-emerald-50 hover:bg-emerald-100 text-agrisense-700 transition px-2.5 sm:px-3 py-1.5 rounded-full border border-emerald-200 flex items-center gap-1.5 text-xs font-bold">
                     <i class="fa-solid fa-seedling"></i>
                     <span id="headerPoints">420 Pts</span>
                 </button>
-                <button onclick="openMobileSettingsModal()" title="Penyesuaian Tampilan HP" class="px-2.5 sm:px-3 py-2 rounded-xl bg-agrisense-600 hover:bg-agrisense-700 text-white transition flex items-center gap-1.5 text-xs font-bold shadow-sm">
-                    <i class="fa-solid fa-mobile-screen-button text-sm"></i>
-                    <span class="hidden sm:inline">Tampilan HP</span>
-                </button>
-                <button onclick="showModal({title:'Notifikasi AGRISENSE TRACE', desc:'Sistem pemantauan aktif. Formulasi AGRISENSE (Komposit Pati 70% : Pektin 30%) siap diuji pada sampel sayur & buah Anda.'})" title="Notifikasi" class="hidden sm:flex w-10 h-10 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 text-agrisense-700 border border-emerald-200 transition relative items-center justify-center">
+                <button type="button" onclick="showModal({title:'Notifikasi AGRISENSE TRACE', desc:'Sistem pemantauan aktif. Formulasi AGRISENSE (Komposit Pati 70% : Pektin 30%) siap diuji pada sampel sayur & buah Anda.'})" title="Notifikasi" class="hidden sm:flex w-10 h-10 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 text-agrisense-700 border border-emerald-200 transition relative items-center justify-center">
                     <i class="fa-solid fa-bell text-sm"></i>
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-agrisense-600 rounded-full animate-ping"></span>
                     <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-agrisense-600 rounded-full"></span>
                 </button>
-                <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-agrisense-700 border border-emerald-200 transition flex items-center justify-center">
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden w-10 h-10 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-agrisense-700 border border-emerald-200 transition flex items-center justify-center">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -150,23 +137,16 @@
     <!-- ==================== APP SHELL CONTAINER ==================== -->
     <div class="flex-1 flex overflow-hidden relative">
         <!-- Mobile Sidebar Backdrop -->
-        <div id="sidebar-backdrop" onclick="closeMobileMenu()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[35] hidden md:hidden transition-opacity"></div>
+        <div id="sidebar-backdrop" onclick="closeMobileMenu()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[45] hidden md:hidden transition-opacity"></div>
 
         <!-- SIDEBAR NAVIGATION -->
-        <aside id="sidebar" class="w-72 md:w-64 bg-white border-r border-emerald-100 flex flex-col transition-transform duration-300 z-40 fixed md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+        <aside id="sidebar" class="w-72 md:w-64 bg-white border-r border-emerald-100 flex flex-col transition-transform duration-300 z-50 fixed md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
             <div class="p-4 border-b border-emerald-100 flex items-center justify-between md:hidden pt-[calc(1rem+env(safe-area-inset-top))]">
                 <span class="text-xs font-bold uppercase tracking-wider text-agrisense-700 flex items-center gap-2">
                     <i class="fa-solid fa-leaf"></i> Menu AGRISENSE
                 </span>
-                <button onclick="closeMobileMenu()" class="text-slate-500 hover:text-slate-700 bg-emerald-50 px-3 py-1.5 rounded-xl text-xs font-bold">
+                <button type="button" onclick="closeMobileMenu()" class="text-slate-500 hover:text-slate-700 bg-emerald-50 px-3 py-1.5 rounded-xl text-xs font-bold">
                     <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="px-3 pt-3 md:hidden">
-                <button onclick="closeMobileMenu(); openMobileSettingsModal();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-agrisense-800 text-xs font-bold">
-                    <span class="flex items-center gap-2"><i class="fa-solid fa-sliders text-agrisense-600"></i> Penyesuaian Tampilan HP</span>
-                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
                 </button>
             </div>
 
@@ -1399,85 +1379,32 @@
     </div>
 
     <!-- ==================== MOBILE BOTTOM THUMB-ZONE NAVIGATION BAR ==================== -->
-    <nav id="mobile-bottom-nav" aria-label="Navigasi Cepat HP" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-emerald-100 shadow-[0_-4px_20px_rgba(6,78,59,0.08)] z-30 pb-[env(safe-area-inset-bottom)]">
+    <nav id="mobile-bottom-nav" aria-label="Navigasi Cepat HP" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-emerald-100 shadow-[0_-4px_20px_rgba(6,78,59,0.08)] z-40 pb-[env(safe-area-inset-bottom)]">
         <div class="grid grid-cols-5 items-center h-16 px-1">
-            <button onclick="switchTab('dashboard')" data-mobile-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-agrisense-600 font-bold text-[10px]">
+            <button type="button" onclick="switchTab('dashboard')" data-mobile-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-agrisense-600 font-bold text-[10px] py-1">
                 <i class="fa-solid fa-house text-base"></i>
                 <span>Beranda</span>
             </button>
-            <button onclick="switchTab('agrisensecheck')" data-mobile-tab="agrisensecheck" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+            <button type="button" onclick="switchTab('agrisensecheck')" data-mobile-tab="agrisensecheck" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px] py-1">
                 <i class="fa-solid fa-chart-line text-base"></i>
                 <span>Log Mutu</span>
             </button>
-            <button onclick="switchTab('freshcheck')" data-mobile-tab="freshcheck" class="mobile-nav-btn flex flex-col items-center justify-center -mt-4">
+            <button type="button" onclick="switchTab('freshcheck')" data-mobile-tab="freshcheck" class="mobile-nav-btn flex flex-col items-center justify-center -mt-4">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-agrisense-600 to-teal-500 text-white shadow-lg shadow-emerald-900/25 flex items-center justify-center border-2 border-white">
                     <i class="fa-solid fa-camera text-lg"></i>
                 </div>
                 <span class="text-[10px] font-bold text-agrisense-700 mt-0.5">Scan AI</span>
             </button>
-            <button onclick="switchTab('mitra')" data-mobile-tab="mitra" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+            <button type="button" onclick="switchTab('mitra')" data-mobile-tab="mitra" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px] py-1">
                 <i class="fa-solid fa-map-location-dot text-base"></i>
                 <span>Peta Mitra</span>
             </button>
-            <button onclick="toggleMobileMenu()" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+            <button type="button" onclick="toggleMobileMenu()" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px] py-1">
                 <i class="fa-solid fa-bars-staggered text-base"></i>
                 <span>Menu</span>
             </button>
         </div>
     </nav>
-
-    <!-- ==================== MOBILE DISPLAY & ERGONOMICS SETTINGS MODAL ==================== -->
-    <div id="mobile-settings-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[75] hidden flex-col items-center justify-end sm:justify-center p-0 sm:p-4">
-        <div class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl w-full max-w-md p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-6 transform transition-all duration-300 translate-y-6 opacity-0 border border-emerald-100 space-y-5" id="mobile-settings-content">
-            <div class="flex items-center justify-between border-b border-emerald-100 pb-3.5">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-agrisense-700 flex items-center justify-center">
-                        <i class="fa-solid fa-mobile-screen-button text-base"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-heading font-bold text-base text-slate-800">Penyesuaian Pengguna HP</h3>
-                        <p class="text-[11px] text-slate-500">Atur kenyamanan layar, sentuhan &amp; gestur ponsel</p>
-                    </div>
-                </div>
-                <button onclick="closeMobileSettingsModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- 1. Ukuran Teks -->
-            <div class="space-y-2">
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">1. Ukuran Teks Layar HP</label>
-                <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="setMobileFontScale('small')" id="btn-font-small" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">Kecil (92%)</button>
-                    <button type="button" onclick="setMobileFontScale('normal')" id="btn-font-normal" class="py-2.5 px-3 rounded-xl border border-agrisense-600 text-xs font-bold text-white bg-agrisense-600 transition">Normal (100%)</button>
-                    <button type="button" onclick="setMobileFontScale('large')" id="btn-font-large" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">Besar (112%)</button>
-                </div>
-            </div>
-
-            <!-- 2. Mode Kenyamanan Sentuhan -->
-            <div class="space-y-2">
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">2. Ergonomi Sentuhan Satu Tangan</label>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="setTouchComfortMode(true)" id="btn-touch-on" class="py-2.5 px-3 rounded-xl border border-agrisense-600 text-xs font-bold text-white bg-agrisense-600 transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-hand-pointer"></i> Nyaman HP (Besar)</button>
-                    <button type="button" onclick="setTouchComfortMode(false)" id="btn-touch-off" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition flex items-center justify-center gap-1.5"><i class="fa-solid fa-compress"></i> Ringkas (Compact)</button>
-                </div>
-            </div>
-
-            <!-- 3. Gestur Peta Interaktif -->
-            <div class="space-y-2">
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">3. Kontrol Geser Peta Malang di HP</label>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="setMapTouchPan(true)" id="btn-mappan-free" class="py-2.5 px-3 rounded-xl border border-agrisense-600 text-xs font-bold text-white bg-agrisense-600 transition">Bebas Geser Peta</button>
-                    <button type="button" onclick="setMapTouchPan(false)" id="btn-mappan-lock" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition">Kunci Geser (Scroll)</button>
-                </div>
-            </div>
-
-            <div class="pt-2 flex justify-between items-center gap-3">
-                <button type="button" onclick="resetMobilePreferences()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Reset Default</button>
-                <button type="button" onclick="closeMobileSettingsModal()" class="flex-1 py-2.5 rounded-xl bg-agrisense-600 hover:bg-agrisense-700 text-white text-xs font-bold transition shadow-md">Terapkan Pengaturan</button>
-            </div>
-        </div>
-    </div>
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -1527,26 +1454,10 @@
             if (e.key === 'Escape') {
                 closeImageLightbox();
                 closeMitraModal();
-                closeMobileSettingsModal();
             }
         });
 
-        /* ==================== MOBILE ERGONOMICS SETTINGS ==================== */
-        function setMobileFontScale(scale) {
-            storageSet('agrisense_hp_font', scale);
-            const root = document.documentElement;
-            if (scale === 'small') root.style.fontSize = '92%';
-            else if (scale === 'large') root.style.fontSize = '112%';
-            else root.style.fontSize = '100%';
-            syncMobileSettingsUI();
-        }
-
-        function setTouchComfortMode(enabled) {
-            storageSet('agrisense_hp_touch', enabled ? '1' : '0');
-            document.documentElement.classList.toggle('hp-touch-mode', enabled);
-            syncMobileSettingsUI();
-        }
-
+        /* ==================== MAP TOUCH PAN CONTROL ==================== */
         let mapTouchPanEnabled = true;
         function setMapTouchPan(enabled) {
             mapTouchPanEnabled = enabled;
@@ -1565,176 +1476,9 @@
                     btnTop.className = 'flex-1 sm:flex-none bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm';
                 }
             }
-            syncMobileSettingsUI();
         }
         function toggleMapTouchPan() {
             setMapTouchPan(!mapTouchPanEnabled);
-        }
-
-        function initMobilePreferences() {
-            const savedFont = storageGet('agrisense_hp_font') || 'normal';
-            setMobileFontScale(savedFont);
-
-            const savedTouch = storageGet('agrisense_hp_touch');
-            const defaultTouch = savedTouch !== null ? savedTouch === '1' : (window.innerWidth < 768);
-            setTouchComfortMode(defaultTouch);
-
-            const savedPan = storageGet('agrisense_hp_mappan');
-            setMapTouchPan(savedPan !== '0');
-        }
-
-        function resetMobilePreferences() {
-            storageRemove('agrisense_hp_font');
-            storageRemove('agrisense_hp_touch');
-            storageRemove('agrisense_hp_mappan');
-            initMobilePreferences();
-            showModal({ title: 'Reset Berhasil', desc: 'Tampilan dikembalikan ke pengaturan standar perangkat HP.' });
-        }
-
-        function syncMobileSettingsUI() {
-            const activeCls = 'py-2.5 px-3 rounded-xl border border-agrisense-600 text-xs font-bold text-white bg-agrisense-600 transition';
-            const inactiveCls = 'py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition';
-
-            const f = storageGet('agrisense_hp_font') || 'normal';
-            ['small', 'normal', 'large'].forEach(k => {
-                const el = document.getElementById('btn-font-' + k);
-                if (el) el.className = (f === k) ? activeCls : inactiveCls;
-            });
-
-            const touchOn = document.documentElement.classList.contains('hp-touch-mode');
-            const elTOn = document.getElementById('btn-touch-on');
-            const elTOff = document.getElementById('btn-touch-off');
-            if (elTOn) elTOn.className = (touchOn ? activeCls : inactiveCls) + ' flex items-center justify-center gap-1.5';
-            if (elTOff) elTOff.className = (!touchOn ? activeCls : inactiveCls) + ' flex items-center justify-center gap-1.5';
-
-            const elPanFree = document.getElementById('btn-mappan-free');
-            const elPanLock = document.getElementById('btn-mappan-lock');
-            if (elPanFree) elPanFree.className = mapTouchPanEnabled ? activeCls : inactiveCls;
-            if (elPanLock) elPanLock.className = !mapTouchPanEnabled ? activeCls : inactiveCls;
-        }
-        function setThemePreference(pref) {
-            storageSet('agrisense_theme', pref);
-            applyThemeFromPref();
-        }
-        function initTheme() {
-            applyThemeFromPref();
-            if (window.matchMedia) {
-                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-                    if ((storageGet('agrisense_theme') || 'system') === 'system') applyThemeFromPref();
-                });
-            }
-        }
-        function toggleTheme() {
-            const isCurrentlyDark = document.documentElement.classList.contains('dark');
-            setThemePreference(isCurrentlyDark ? 'light' : 'dark');
-        }
-
-        function setMobileFontScale(scale) {
-            storageSet('agrisense_hp_font', scale);
-            const root = document.documentElement;
-            if (scale === 'small') root.style.fontSize = '92%';
-            else if (scale === 'large') root.style.fontSize = '112%';
-            else root.style.fontSize = '100%';
-            syncMobileSettingsUI();
-        }
-
-        function setTouchComfortMode(enabled) {
-            storageSet('agrisense_hp_touch', enabled ? '1' : '0');
-            document.documentElement.classList.toggle('hp-touch-mode', enabled);
-            syncMobileSettingsUI();
-        }
-
-        let mapTouchPanEnabled = true;
-        function setMapTouchPan(enabled) {
-            mapTouchPanEnabled = enabled;
-            storageSet('agrisense_hp_mappan', enabled ? '1' : '0');
-            if (map) {
-                if (enabled) map.dragging.enable();
-                else map.dragging.disable();
-            }
-            const btnTop = document.getElementById('btn-toggle-map-pan');
-            if (btnTop) {
-                if (enabled) {
-                    btnTop.innerHTML = '<i class="fa-solid fa-hand"></i> Geser: Bebas';
-                    btnTop.className = 'flex-1 sm:flex-none bg-teal-600 hover:bg-teal-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm';
-                } else {
-                    btnTop.innerHTML = '<i class="fa-solid fa-lock"></i> Geser: Terkunci';
-                    btnTop.className = 'flex-1 sm:flex-none bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm';
-                }
-            }
-            syncMobileSettingsUI();
-        }
-        function toggleMapTouchPan() {
-            setMapTouchPan(!mapTouchPanEnabled);
-        }
-
-        function initMobilePreferences() {
-            const savedFont = storageGet('agrisense_hp_font') || 'normal';
-            setMobileFontScale(savedFont);
-
-            const savedTouch = storageGet('agrisense_hp_touch');
-            const defaultTouch = savedTouch !== null ? savedTouch === '1' : (window.innerWidth < 768);
-            setTouchComfortMode(defaultTouch);
-
-            const savedPan = storageGet('agrisense_hp_mappan');
-            setMapTouchPan(savedPan !== '0');
-        }
-
-        function resetMobilePreferences() {
-            storageRemove('agrisense_hp_font');
-            storageRemove('agrisense_hp_touch');
-            storageRemove('agrisense_hp_mappan');
-            storageSet('agrisense_theme', 'system');
-            applyThemeFromPref();
-            initMobilePreferences();
-            showModal({ title: 'Reset Berhasil', desc: 'Tampilan dikembalikan ke pengaturan standar perangkat HP.' });
-        }
-
-        function syncMobileSettingsUI() {
-            const activeCls = 'py-2.5 px-3 rounded-xl border border-agrisense-600 text-xs font-bold text-white bg-agrisense-600 transition';
-            const inactiveCls = 'py-2.5 px-3 rounded-xl border border-emerald-200 text-xs font-bold text-slate-700 bg-emerald-50/50 transition';
-
-            const f = storageGet('agrisense_hp_font') || 'normal';
-            ['small', 'normal', 'large'].forEach(k => {
-                const el = document.getElementById('btn-font-' + k);
-                if (el) el.className = (f === k) ? activeCls : inactiveCls;
-            });
-
-            const touchOn = document.documentElement.classList.contains('hp-touch-mode');
-            const elTOn = document.getElementById('btn-touch-on');
-            const elTOff = document.getElementById('btn-touch-off');
-            if (elTOn) elTOn.className = (touchOn ? activeCls : inactiveCls) + ' flex items-center justify-center gap-1.5';
-            if (elTOff) elTOff.className = (!touchOn ? activeCls : inactiveCls) + ' flex items-center justify-center gap-1.5';
-
-            const elPanFree = document.getElementById('btn-mappan-free');
-            const elPanLock = document.getElementById('btn-mappan-lock');
-            if (elPanFree) elPanFree.className = mapTouchPanEnabled ? activeCls : inactiveCls;
-            if (elPanLock) elPanLock.className = !mapTouchPanEnabled ? activeCls : inactiveCls;
-
-            const th = storageGet('agrisense_theme') || 'system';
-            ['system', 'light', 'dark'].forEach(k => {
-                const el = document.getElementById('btn-theme-' + k);
-                if (el) el.className = (th === k) ? activeCls : inactiveCls;
-            });
-        }
-
-        function openMobileSettingsModal() {
-            syncMobileSettingsUI();
-            const m = document.getElementById('mobile-settings-modal');
-            const mc = document.getElementById('mobile-settings-content');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-            setTimeout(() => {
-                mc.classList.remove('translate-y-6', 'opacity-0');
-                mc.classList.add('translate-y-0', 'opacity-100');
-            }, 10);
-        }
-        function closeMobileSettingsModal() {
-            const m = document.getElementById('mobile-settings-modal');
-            const mc = document.getElementById('mobile-settings-content');
-            mc.classList.remove('translate-y-0', 'opacity-100');
-            mc.classList.add('translate-y-6', 'opacity-0');
-            setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); }, 200);
         }
 
         /* ==================== NAVIGATION ==================== */
@@ -3071,7 +2815,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             document.documentElement.classList.remove('dark');
             storageRemove('agrisense_theme');
-            initMobilePreferences();
+            const savedPan = storageGet('agrisense_hp_mappan');
+            setMapTouchPan(savedPan !== '0');
             renderInventory();
             renderRescue();
             initSpraySystem();
